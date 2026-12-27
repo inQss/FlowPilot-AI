@@ -1,0 +1,13 @@
+services:
+  flowpilot:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////data/flowpilot.db
+    volumes:
+      - flowpilot_data:/data
+volumes:
+  flowpilot_data:
